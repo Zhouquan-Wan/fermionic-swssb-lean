@@ -3,7 +3,7 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 import Mathlib.LinearAlgebra.Lagrange
 
-/-! Polynomial representatives of the single-probe factors in (S27).
+/-! Polynomial representations of the single-probe exponential factors.
 Interpolation on the spectra and their negatives makes the partial-transpose
 calculation finite for arbitrary Hermitian probes. -/
 

@@ -1,9 +1,12 @@
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
 
-/-! The four occupation channels of the Majorana bilinear in Eqs. (S44)–(S45). -/
+/-! The four occupation channels of a Majorana bilinear. -/
 noncomputable section
 namespace FermionDephasing.Proofs.Majorana
+
+open scoped Kronecker
 
 abbrev Ch := Bool × Bool
 
@@ -11,18 +14,18 @@ def coeff (axis u : Bool) : ℂ := if axis then (if u then Complex.I else -Compl
 
 def phases (a b : Bool) (p : Ch) : ℂ := star (coeff a p.1) * coeff b p.2
 
-def H (κ : ℝ) (p q : Ch) : ℝ :=
-  (if p.1 = q.1 then 1 else κ) * (if p.2 = q.2 then 1 else κ)
+/-- Overlap matrix for the two occupations at one endpoint. -/
+def Hκ (κ : ℝ) : Matrix Bool Bool ℝ := fun u v => if u = v then 1 else κ
 
 def quad (κ : ℝ) (z : Ch → ℂ) : ℝ :=
-  (∑ p, ∑ q, star (z p) * (H κ p q : ℂ) * z q).re
+  (∑ p, ∑ q, star (z p) * Complex.ofReal ((Hκ κ ⊗ₖ Hκ κ) p q) * z q).re
 
 set_option maxHeartbeats 2000000 in
 /-- Uniform averaging over both Majorana axes removes the off-diagonal channels. -/
 theorem quad_phase_average (κ : ℝ) (z : Ch → ℂ) :
     (∑ a : Bool, ∑ b : Bool, quad κ (fun p => phases a b p * z p)) / 4 =
       ∑ p, Complex.normSq (z p) := by
-  simp [quad, phases, coeff, H, Fintype.sum_prod_type,
+  simp [quad, phases, coeff, Hκ, Fintype.sum_prod_type,
     Complex.mul_re, Complex.mul_im, Complex.normSq_apply]
   ring
 
@@ -36,11 +39,11 @@ private theorem walsh_identity (κ : ℝ) (z : Ch → ℂ) :
       (1-κ^2) * (Complex.normSq (a-b+c-d) + Complex.normSq (a+b-c-d)) +
       (1-κ)^2 * Complex.normSq (a-b-c+d) := by
   dsimp only
-  simp [quad, H, Fintype.sum_prod_type,
+  simp [quad, Hκ, Fintype.sum_prod_type,
     Complex.mul_re, Complex.mul_im, Complex.normSq_apply]
   ring
 
-/-- Sharp extremal eigenvalue bounds for the four-channel kernel in (S45). -/
+/-- Sharp extremal eigenvalue bounds for the four-channel kernel. -/
 theorem quad_bounds {κ : ℝ} (h₀ : 0 ≤ κ) (h₁ : κ ≤ 1) (z : Ch → ℂ) :
     (1-κ)^2 * (∑ p, Complex.normSq (z p)) ≤ quad κ z ∧
       quad κ z ≤ (1+κ)^2 * (∑ p, Complex.normSq (z p)) := by

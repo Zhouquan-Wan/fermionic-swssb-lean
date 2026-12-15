@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi2.Dephased
 import Mathlib.Tactic
 
-/-! Occupation weights and single-site changes in the doubled state of Eq. (S28). -/
+/-! Occupation weights and single-site flips in the doubled state. -/
 
 open Renyi2 Matrix
 noncomputable section

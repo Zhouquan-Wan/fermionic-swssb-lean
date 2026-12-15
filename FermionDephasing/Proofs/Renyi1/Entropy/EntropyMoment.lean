@@ -3,8 +3,8 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Tactic
 
-/-! The product norm estimate in (S27). On a Hermitian contraction each
-factor is the complex functional calculus of `cosh(sx) + i sinh(sx)`. -/
+/-! Norm bounds for products of spectral multipliers. On Hermitian contractions,
+each factor is given by the function `cosh(sx) + i sinh(sx)`. -/
 
 open scoped Matrix Matrix.Norms.L2Operator
 
@@ -28,9 +28,9 @@ private theorem norm_entropyMomentSymbol_le (s : ℝ) (x : ℂ) (hx : ‖x‖ �
   rw [← hcosh, Real.exp_add] at h
   nlinarith [norm_nonneg (entropyMomentSymbol s x), (Real.exp_pos (s ^ 2)).le]
 
-/-- The norm of an ordered product of the factors in (S27) is bounded by
-`exp (n*s²)`. For a Hermitian contraction, the function defining the factor
-uses the real spectrum. -/
+/-- An ordered product of `n` spectral multipliers on contractions has norm
+at most `exp (n*s²)`. For a Hermitian contraction, the multiplier acts on
+the real spectrum. -/
 theorem entropy_moment_product_norm {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     (s : ℝ) (L : List (Matrix n n ℂ)) (hL : ∀ A ∈ L, ‖A‖ ≤ 1) :
     ‖(L.map (fun A => cfc (entropyMomentSymbol s) A)).prod‖ ≤

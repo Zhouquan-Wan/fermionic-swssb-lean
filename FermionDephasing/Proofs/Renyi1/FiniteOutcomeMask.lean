@@ -85,10 +85,10 @@ private theorem sum_split_row_bound {ι β : Type*} [Fintype β] (J : Finset ι)
       (ha x) (Finset.sum_nonneg fun y _ => ha y) (hb x) (Finset.sum_nonneg fun y _ => hb y)
       (hf x) ih
 
-/-- Shared-mask induction for arbitrary finite outcome alphabets, for the
-spectator steps of Supplemental Eq. (S21). The same branch projections enter
-every column. The base row bound and one-record comparison are the two
-physical inputs. -/
+/-- Shared-mask induction for arbitrary finite outcome sets.
+The same branch projections apply to every column.
+The base case uses the row bound without records.
+The induction step compares one additional record at a time. -/
 theorem finiteOutcomeMaskBound {σ : Type*} {β : Fin V → Type*}
     [∀ k, Fintype (β k)] (J : Finset (Fin V)) (allowed : Fin V → Prop)
     (Q : List (Fin V) → σ → Fin V → ℝ) (branch : (k : Fin V) → σ → β k → σ)

@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi1.Gaussian.FidelityChannel
 
-/-! Local label coordinates for (S11) and the independent-patch record
-overlaps used in Step 2. Labels may be repeated across configurations. -/
+/-! Patch labels and bath record overlaps for independent Gaussian phases.
+Different configurations may share the same label. -/
 
 open Matrix
 open scoped MatrixOrder ComplexOrder
@@ -9,7 +9,7 @@ noncomputable section
 namespace FermionDephasing.Proofs
 variable {n p : Type*} {α : p → Type*} [Fintype p] [∀ a, Fintype (α a)] [∀ a, DecidableEq (α a)]
 
-/-- The patch-configuration indicator vector in the characteristic function of (S11). -/
+/-- The indicator vector of patch labels in the Gaussian characteristic function. -/
 def patchCharges (label : (a : p) → n → α a) (x : n) (c : Sigma α) : ℝ :=
   if label c.1 x = c.2 then 1 else 0
 
@@ -61,7 +61,7 @@ theorem independentPatch_overlap (label : (a : p) → n → α a) {g : ℝ} (hg 
       · rfl
 
 /-- A block with overlapping or repeated labels admits a normalized bath record
-for every basis state, with the explicit overlap bound of Theorem S1. -/
+for every basis state. Pairwise overlaps have magnitude at least `exp (−g m)` for `m` patches. -/
 theorem exists_patch_records [Fintype n] [DecidableEq n] [DecidableEq p]
     (label : (a : p) → n → α a) {g : ℝ} (hg : 0 ≤ g) :
     ∃ E : Matrix n n ℂ, (∀ x, (Eᴴ * E) x x = 1) ∧

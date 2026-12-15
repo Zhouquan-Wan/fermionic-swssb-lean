@@ -78,8 +78,8 @@ namespace Supported
 open Graded Classical
 variable {K : ℕ} {d : Fin K → Type} [∀ k, Fintype (d k)] [∀ k, DecidableEq (d k)]
 
-/-- Arbitrarily shaped disjoint odd cell transitions satisfy all hypotheses
-of the entropy theorem, including when the supports interleave. -/
+/-- Odd matrix units on disjoint cell sets satisfy the local bounds and
+anticommutation relations even when their supports interleave. -/
 theorem disjointOddUnits {ι : Type} (π : (k : Fin K) → d k → Bool)
     (anchor : Finset (Fin K)) (targets : ι → Finset (Fin K)) (A B : Config d) (C D : ι → Config d)
     (anchor_disjoint : ∀ j, Disjoint anchor (targets j))

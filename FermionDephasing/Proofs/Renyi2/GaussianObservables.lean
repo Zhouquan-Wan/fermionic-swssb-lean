@@ -1,14 +1,20 @@
 import FermionDephasing.Proofs.Renyi2.SlaterNambu
 import FermionDephasing.Proofs.Renyi2.MajoranaTail
 
-/-! Physical observables in Eq. (14) and their finite-volume comparison with
-the same averaged Nambu block. For Slater states the comparison is an identity. -/
+/-! Finite-volume comparison of hopping and Majorana tails with the averaged
+Nambu block. For Slater states the hopping comparison is an identity. -/
 noncomputable section
 open Filter Topology Matrix Renyi2 Renyi2.Slater
 open scoped ComplexOrder MatrixOrder
 open FermionDephasing.Proofs FermionDephasing.Proofs.Hirsch
 open FermionDephasing.Proofs.Renyi2.Nambu FermionDephasing.Proofs.TailGeometry
 namespace FermionDephasing
+
+/-- Clean one-body projector with entries Πᵢⱼ = ⟨cⱼ† cᵢ⟩. -/
+def slaterProjector {V : ℕ} (ψ : Config V → ℂ) : Matrix (Fin V) (Fin V) ℂ := (oneBody ψ)ᵀ
+
+theorem slaterProjector.apply {V : ℕ} (ψ : Config V → ℂ) (i j : Fin V) :
+    slaterProjector ψ i j = expect ψ ((annih j)ᴴ * annih i) := oneBody_eq_expect ψ j i
 
 /-- Probe used to measure the Rényi-2 tail. -/
 inductive TailProbe
@@ -22,8 +28,14 @@ variable {V : ℕ}
 /-- Hopping uses a Slater input. Majorana probes also allow paired pure Gaussian states. -/
 def input (p : TailProbe) (ψ : Config V → ℂ) : Prop :=
   match p with
-  | .hopping => oneBody ψ * oneBody ψ = oneBody ψ
+  | .hopping => slaterProjector ψ * slaterProjector ψ = slaterProjector ψ
   | _ => IsPureGaussian ψ
+
+/-- Transposing Π² = Π gives idempotence in the Gram convention Gᵢⱼ = ⟨cᵢ† cⱼ⟩. -/
+theorem input_hopping_iff (ψ : Config V → ℂ) :
+    TailProbe.hopping.input ψ ↔ oneBody ψ * oneBody ψ = oneBody ψ := by
+  change (oneBody ψ)ᵀ * (oneBody ψ)ᵀ = (oneBody ψ)ᵀ ↔ _
+  rw [← Matrix.transpose_mul, Matrix.transpose_inj]
 
 /-- The lower comparison for a single Majorana component needs positive g. -/
 def strength (p : TailProbe) (g : ℝ) : Prop :=
@@ -40,7 +52,7 @@ def measured (p : TailProbe) (g : ℝ) (ψ : Config V → ℂ) : Fin V → Fin V
 theorem input_gaussian (p : TailProbe) {ψ : Config V → ℂ} (hn : mass ψ = 1)
     (hp : p.input ψ) : IsPureGaussian ψ := by
   cases p
-  · exact gaussian_of_slater ψ hn hp
+  · exact gaussian_of_slater ψ hn ((input_hopping_iff ψ).mp hp)
   all_goals exact hp
 
 def lower (p : TailProbe) (g : ℝ) : ℝ :=
@@ -72,11 +84,16 @@ end TailProbe
 /-- For Slater input the clean normal-plus-anomalous weight in the common
 tail hypothesis reduces to the ordinary one-body weight. -/
 theorem Proofs.Renyi2.Nambu.bareWeight_slater {V : ℕ} (ψ : Config V → ℂ) (hn : mass ψ = 1)
-    (hp : oneBody ψ * oneBody ψ = oneBody ψ) (i j : Fin V) :
-    bareWeight ψ i j = ‖oneBody ψ i j‖^2 := by
+    (hp : TailProbe.hopping.input ψ) (i j : Fin V) :
+    bareWeight ψ i j = ‖slaterProjector ψ i j‖^2 := by
+  have hg := (TailProbe.input_hopping_iff ψ).mp hp
   have h : covariance ψ (i,true) (j,false) = 0 := by
-    rw [← (covariance_psd ψ).isHermitian.apply (i,true) (j,false),slater_cross_zero ψ hn hp,star_zero]
+    rw [← (covariance_psd ψ).isHermitian.apply (i,true) (j,false),slater_cross_zero ψ hn hg,star_zero]
   have hh : expect ψ (annih i * annih j) = 0 := by simpa [covariance_apply,op] using h
+  have he : ‖slaterProjector ψ i j‖ = ‖oneBody ψ i j‖ := by
+    change ‖oneBody ψ j i‖ = _
+    rw [← (oneBody_psd ψ).isHermitian.apply j i, norm_star]
+  rw [he]
   simp [bareWeight,hh,oneBody_eq_expect,hop]
 
 namespace Proofs.Hirsch
@@ -114,7 +131,7 @@ theorem slater_average {g : ℝ} (hg : 0 ≤ g) (ψ : Config V → ℂ) (hn : ma
       congrArg (‖(sampleMass (field g s) ψ)⁻¹‖ * ·) he
   have hq : quad (Real.exp (-g)) (fun p => channelCoeff annihCoeff annihCoeff p * component g s ψ i j p) =
       ‖Q (i,false) (j,false)‖^2 := by
-    simp [quad,H,channelCoeff,annihCoeff,Fintype.sum_prod_type,← Complex.normSq_eq_norm_sq,
+    simp [quad,Hκ,channelCoeff,annihCoeff,Fintype.sum_prod_type,← Complex.normSq_eq_norm_sq,
       Complex.normSq_apply,Q,component]
   rw [hq]
   change _ = 1/2 * ∑ p : Bool × Bool, Complex.normSq (Q (i,p.1) (j,p.2))
@@ -127,7 +144,7 @@ theorem tail_comparison (p : TailProbe) {g : ℝ} (hg : 0 ≤ g) (ψ : Config V 
       finiteExterior D R (p.measured g ψ) ≤ p.upper g * finiteExterior D R (axisAverage g ψ) := by
   cases p with
   | hopping =>
-    have he := exterior_congr D hd R (fun i j hij => slater_average hg ψ hn hp hij)
+    have he := exterior_congr D hd R (fun i j hij => slater_average hg ψ hn ((TailProbe.input_hopping_iff ψ).mp hp) hij)
     rw [exterior_smul] at he
     exact ⟨he.ge,he.le⟩
   | majorana a b => exact axis_exterior hg ψ hn D hd R a b

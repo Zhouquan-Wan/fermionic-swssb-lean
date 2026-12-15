@@ -1,6 +1,6 @@
 import FermionDephasing.Proofs.Renyi2.TailGeometry
 
-/-! Euclidean transfer for the upper-only tail estimate in Supplemental Theorem S2. -/
+/-! Transfer of upper tail bounds between Euclidean and maximum-coordinate distances. -/
 noncomputable section
 open Renyi2 Renyi2.Slater Filter Topology
 namespace FermionDephasing.Proofs.TailGeometry

@@ -1,9 +1,9 @@
 import FermionDephasing.Proofs.Renyi1.Records
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 
-/-! Adding a local bath record to a finite-dimensional purification. A fixed
-endpoint transition retains one bath dyad; a spectator that conserves its label
-splits into the common projected branches used in the proof of (S21). -/
+/-! Adding a local bath record to a finite-dimensional purification.
+A fixed endpoint transition retains one bath dyad. A spectator that
+conserves its label splits into projected branches shared by all targets. -/
 
 open Matrix
 open scoped Matrix ComplexOrder MatrixOrder

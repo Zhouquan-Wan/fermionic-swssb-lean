@@ -35,7 +35,7 @@ private theorem rootFidelity_grams {m : Type*} [Fintype m] [DecidableEq m]
   simpa only [conjTranspose_mul, conjTranspose_conjTranspose, hP, Matrix.mul_assoc] using
     (rectangularTraceNorm_isometry_sandwich (P * Q) K J hK hJ).symm
 
-/-- Root fidelity against the unnormalized transitioned state, the identity in (S4). -/
+/-- The root fidelity of `ρ` and `A ρ Aᴴ` is the trace norm of `√ρ A √ρ`. -/
 theorem transition_rootFidelity {ρ : Matrix n n ℂ} (hρ : ρ.PosSemidef) (A : Matrix n n ℂ) :
     rootFidelity ρ (A * ρ * Aᴴ) = rectangularTraceNorm (CFC.sqrt ρ * A * CFC.sqrt ρ) := by
   let D := CFC.sqrt ρ
@@ -102,18 +102,18 @@ theorem rootFidelity_schur {K ρ σ : Matrix n n ℂ} (hK : K.PosSemidef)
   have hc := rectangularTraceNorm_partialTraceRight_le ((tagged B L)ᴴ * tagged B R)
   rwa [trace_tagged B L R (fun i => hb ▸ hdiag i), show Lᴴ = L from conjTranspose_cfc_sqrt _] at hc
 
-/-- Step 2 of Theorem S1. Increasing the covariance increases the fidelity of
-any elementary transition with a fixed vector of phase-charge increments. -/
+/-- Increasing the phase covariance cannot decrease the fidelity of a transition
+that shifts the charge vector by a fixed amount. -/
 theorem fidelity_mono_covariance {k : Type*} [Fintype k] [DecidableEq k]
-    (q : n → k → ℝ) {Γ T : Matrix k k ℝ} (hΓ : Γ.PosSemidef) (hT : Γ ≤ T)
+    (q : n → k → ℝ) {«Σ» T : Matrix k k ℝ} (hCov : Matrix.PosSemidef «Σ») (hT : «Σ» ≤ T)
     {ρ : Matrix n n ℂ} (hρ : ρ.PosSemidef) {A : Matrix n n ℂ} (hA : FixedChargeShift q A) :
     let F := fun σ : Matrix n n ℂ => rectangularTraceNorm (CFC.sqrt σ * A * CFC.sqrt σ)
-    F (phaseChannel q Γ ρ) ≤ F (phaseChannel q T ρ) := by
-  let σ := phaseChannel q Γ ρ
-  let Δ := T - Γ
-  have hσ : σ.PosSemidef := phaseChannel_psd q hΓ hρ
+    F (phaseChannel q «Σ» ρ) ≤ F (phaseChannel q T ρ) := by
+  let σ := phaseChannel q «Σ» ρ
+  let Δ := T - «Σ»
+  have hσ : σ.PosSemidef := phaseChannel_psd q hCov hρ
   have hΔ : Δ.PosSemidef := nonneg_iff_posSemidef.mp (sub_nonneg.mpr hT)
-  have hsum : Γ + Δ = T := by dsimp [Δ]; abel
+  have hsum : «Σ» + Δ = T := by dsimp [Δ]; abel
   have hcomp : phaseChannel q Δ σ = phaseChannel q T ρ := by
     rw [← hsum, phaseChannel_add]
   have h := rootFidelity_schur (phaseKernel_psd q hΔ) (phaseKernel_diag q Δ) hσ
@@ -121,6 +121,6 @@ theorem fidelity_mono_covariance {k : Type*} [Fintype k] [DecidableEq k]
   change rootFidelity σ (A * σ * Aᴴ) ≤ rootFidelity (phaseChannel q Δ σ)
     (phaseChannel q Δ (A * σ * Aᴴ)) at h
   rwa [phaseChannel_transition q Δ hA, hcomp, transition_rootFidelity hσ,
-    transition_rootFidelity (phaseChannel_psd q (nonneg_iff_posSemidef.mp (hΓ.nonneg.trans hT)) hρ)] at h
+    transition_rootFidelity (phaseChannel_psd q (nonneg_iff_posSemidef.mp (hCov.nonneg.trans hT)) hρ)] at h
 
 end FermionDephasing.Proofs

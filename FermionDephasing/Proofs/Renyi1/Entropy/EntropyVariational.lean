@@ -1,8 +1,8 @@
 import QICLean.Entropy.EffectRelativeEntropy
 
 /-! Measuring a self-adjoint observable in its eigenbasis and using a tilted
-classical distribution gives the relative-entropy variational step of Lemma S2.
-Zero probabilities satisfy the support convention used by the paper. -/
+classical distribution gives a variational bound in terms of relative entropy.
+The reference distribution must be positive wherever the input is positive. -/
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator ComplexOrder
 open Matrix

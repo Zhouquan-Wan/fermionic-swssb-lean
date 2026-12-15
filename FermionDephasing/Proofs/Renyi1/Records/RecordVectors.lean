@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi1.Records.RecordErasure
 import QICLean.Channel.RectangularTraceNormContraction
 
-/-! Normalized bath vectors and the finite-alphabet inequalities of Lemma S1. -/
+/-! Erasure bounds for normalized bath vectors with finitely many labels. -/
 
 noncomputable section
 open Matrix Renyi1
@@ -49,8 +49,8 @@ private theorem traceRight_records (e : κ → b → ℂ) (H : κ → Matrix n n
       ring
     _ = H x i j := by rw [← Finset.mul_sum, he, mul_one]
 
-/-- Multilabel Lemma S1 for normalized bath vectors. The coefficient can
-be any `ε > 0` with `ε k² ≤ δ`; erasure rates range over `[0, ε)`. -/
+/-- For `k` normalized bath vectors with pairwise overlap magnitudes at least `δ`,
+any positive `ε` with `ε k² ≤ δ` allows erasure rates in `[0, ε)`. -/
 theorem finiteRecordErasure [Nonempty κ] (e : κ → b → ℂ) (H : κ → Matrix n n ℂ)
     (he : ∀ x, ∑ z, star (e x z) * e x z = 1)
     {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) (hscale : ε * (Fintype.card κ : ℝ)^2 ≤ δ)

@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi1.Entropy.ReplicaFidelity
 import QICLean.Analysis.JordanBlockPower
 
-/-! Hermitianization of an odd matrix unit for the last step of Lemma S2. -/
+/-! Decomposing odd matrix units into Hermitian contractions to bound squared fidelities. -/
 open Matrix
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section

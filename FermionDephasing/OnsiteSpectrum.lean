@@ -1,6 +1,6 @@
 import FermionDephasing.Proofs.Renyi2.SpectrumBound
 
-/-! The onsite Rényi-2 spectrum, Eq. (12) and the hopping refinement (S33). -/
+/-! Onsite Rényi-2 spectral bounds for odd probes and the sharper hopping bound. -/
 
 noncomputable section
 open Matrix Renyi2 Renyi2.Slater
@@ -14,15 +14,17 @@ to 1/(2κ√(1−κ²)) otherwise, where κ = exp(−g). -/
 theorem renyiTwoSpectrum {V : ℕ} {g : ℝ} (hg : 0 ≤ g) (ψ : Config V → ℂ)
     (α β : Fin V → ℂ) (hO : ∀ i, ‖onsiteOddProbe α β i‖ ≤ 1) :
     let O := onsiteOddProbe α β
-    let P := renyiTwoMatrix (dephased g 1 ψ) O
-    ∀ z ∈ spectrum ℂ P, z.im = 0 ∧ 0 ≤ z.re ∧ z.re ≤ 2 * Real.cosh g ∧
-      (O = annih → z.re ≤ hoppingConstant (Real.exp (-g))) := by
-  intro O P z hz
+    let ρg := dephased g 1 ψ
+    let P₂ := renyiTwoMatrix ρg O
+    let κ := Real.exp (-g)
+    ∀ z ∈ spectrum ℂ P₂, z.im = 0 ∧ 0 ≤ z.re ∧ z.re ≤ 2 * Real.cosh g ∧
+      (O = annih → z.re ≤ hoppingConstant κ) := by
+  intro O ρg P₂ κ z hz
   obtain ⟨h₀, h₁⟩ := onsiteOddSpectrumBounds hg ψ α β hO
-  have hP : P.IsHermitian := h₀.posSemidef.isHermitian
+  have hP : P₂.IsHermitian := h₀.posSemidef.isHermitian
   obtain ⟨x, hx, hxz⟩ := hP.spectrum_eq_image_range ▸ hz
-  have hx' : x ∈ spectrum ℝ P := hP.spectrum_real_eq_range_eigenvalues.symm ▸ hx
-  have upper (r : ℝ) (h : P ≤ algebraMap ℝ _ r) : x ≤ r :=
+  have hx' : x ∈ spectrum ℝ P₂ := hP.spectrum_real_eq_range_eigenvalues.symm ▸ hx
+  have upper (r : ℝ) (h : P₂ ≤ algebraMap ℝ _ r) : x ≤ r :=
     (le_algebraMap_iff_spectrum_le hP.isSelfAdjoint).mp h x hx'
   rw [← show (x : ℂ) = z from hxz]
   refine ⟨rfl, spectrum_nonneg_of_nonneg h₀ hx', upper _ ?_, fun hhop => upper _ ?_⟩

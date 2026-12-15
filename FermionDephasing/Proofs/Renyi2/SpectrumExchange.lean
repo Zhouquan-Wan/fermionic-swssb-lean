@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi2.SpectrumProbe
 
-/-! Single-replica exchange: after reversing the second occupation transition,
-the off-diagonal physical Gram entries change sign, giving Eq. (S29). -/
+/-! Reversing the occupation transition in the second replica changes
+the sign of the off-diagonal Gram entries. -/
 
 open Renyi2 Matrix
 open scoped Matrix ComplexOrder

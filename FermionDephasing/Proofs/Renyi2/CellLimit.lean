@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi2.TailGeometry
 import FermionDephasing.Proofs.Renyi2.Volume
 
-/-! The Euclidean exterior mass of a pointwise thermodynamic limit, as in SM S3.2. -/
+/-! Euclidean exterior sums for a pointwise limit of cell-averaged correlations. -/
 noncomputable section
 open Filter Topology Renyi2 Renyi2.Slater
 open FermionDephasing.Proofs.TailGeometry

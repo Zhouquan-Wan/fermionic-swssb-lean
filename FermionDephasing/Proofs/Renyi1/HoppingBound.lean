@@ -9,8 +9,8 @@ open scoped BigOperators
 namespace Renyi1
 variable {V : ℕ}
 
-/-- Equation (inhom) on the physical hopping row. The homogeneous form includes
-zero-probability projected branches. -/
+/-- Weighted fidelity bound for a hopping row under a shared erasure mask.
+The homogeneous form also covers projected branches of zero probability. -/
 theorem physical_mask {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) (ψ : Config V → ℂ)
     (i : Fin V) (r : Fin V → ℝ) (hr : ∀ k ∈ Finset.univ.erase i, 0 ≤ r k ∧ r k < t) :
     ∑ j ∈ Finset.univ.erase i, r j * F t ψ i j ^ 2 *

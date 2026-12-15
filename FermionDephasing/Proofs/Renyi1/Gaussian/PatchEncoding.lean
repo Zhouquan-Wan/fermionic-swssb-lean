@@ -2,7 +2,7 @@ import FermionDephasing.Proofs.Renyi1.Gaussian.PatchNoise
 import FermionDephasing.Proofs.Renyi1.Bounds.ProbeBounds
 
 /-! Copy the overlapping patch labels into separate finite registers without
-changing either physical correlator (Step 1 of Theorem S1). -/
+changing the root fidelity or the Rényi-1 correlator. -/
 
 open Matrix
 open scoped MatrixOrder ComplexOrder Kronecker
@@ -34,9 +34,9 @@ theorem taggedState_apply (tag : n → t) (ρ : Matrix n n ℂ) (x y : n) (u v :
 /-- Applying a phase channel to copied tags realizes exactly the original
 channel on the encoded subspace, for arbitrary overlapping label maps. -/
 theorem phaseChannel_tags {k : Type*} [Fintype k] (tag : n → t) (q : t → k → ℝ)
-    (Γ : Matrix k k ℝ) (ρ : Matrix n n ℂ) :
-    phaseChannel (fun p : n × t => q p.2) Γ (tagEmbedding tag * ρ * (tagEmbedding tag)ᴴ) =
-      tagEmbedding tag * phaseChannel (q ∘ tag) Γ ρ * (tagEmbedding tag)ᴴ := by
+    («Σ» : Matrix k k ℝ) (ρ : Matrix n n ℂ) :
+    phaseChannel (fun p : n × t => q p.2) «Σ» (tagEmbedding tag * ρ * (tagEmbedding tag)ᴴ) =
+      tagEmbedding tag * phaseChannel (q ∘ tag) «Σ» ρ * (tagEmbedding tag)ᴴ := by
   ext ⟨x,u⟩ ⟨y,v⟩
   rw [taggedState_apply]
   change _ * (tagEmbedding tag * ρ * (tagEmbedding tag)ᴴ) (x,u) (y,v) = _

@@ -2,7 +2,7 @@ import FermionDephasing.Proofs.Renyi1.FiniteOutcomeMask
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.Real.Sqrt
 
-/-! Adaptive erasure probabilities and the fourth moment in Eq. (S22). -/
+/-! Adaptive erasure probabilities bound the fourth moment of a fidelity row. -/
 
 noncomputable section
 open Renyi1

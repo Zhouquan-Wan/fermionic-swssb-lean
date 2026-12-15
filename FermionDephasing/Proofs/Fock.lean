@@ -125,7 +125,7 @@ theorem lower_lower (i j : Fin V) (ψ : Config V → ℂ) (X : Config V) :
 
 end FermionDephasing.Fock
 
--- The paper statements use the Rényi-specific names for the basis and annihilator.
+-- Both Rényi namespaces share the same occupation basis and annihilation operators.
 namespace Renyi1
 
 abbrev Config (V : ℕ) := FermionDephasing.Fock.Config V

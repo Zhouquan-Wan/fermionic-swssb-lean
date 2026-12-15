@@ -2,7 +2,7 @@ import FermionDephasing.Proofs.Renyi2.SpectrumKernel
 import FermionDephasing.Proofs.Renyi2.FilteredProjector
 import Mathlib.Analysis.SpecialFunctions.Arcosh
 
-/-! The onsite Hirsch field and its normalized physical law, Eqs. (S35)–(S36). -/
+/-! The onsite Hirsch field and its normalized probability law. -/
 
 noncomputable section
 open Matrix Renyi2 Renyi2.Slater

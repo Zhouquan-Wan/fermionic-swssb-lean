@@ -2,8 +2,8 @@ import FermionDephasing.Proofs.Renyi2.SpectrumKernel
 import FermionDephasing.Proofs.Renyi2.SiteOptimization
 import FermionDephasing.Proofs.Renyi1.ProductRecords
 
-/-! Splitting the doubled occupation distribution at one site. Its four weights
-are Gram products on a common spectator space, which proves the site constraint in (S30). -/
+/-! Splitting the doubled occupation distribution at one site gives four weights.
+Gram products on the spectator space bound the weight of unequal occupations. -/
 noncomputable section
 open Renyi2 Finset
 namespace FermionDephasing.Proofs.Renyi2Spectrum
@@ -95,8 +95,8 @@ private theorem split_weights {κ : ℝ} (hκ : 0 ≤ κ) (h1 : κ ≤ 1) (ψ : 
   rw [kernel_split κ i]
   cases hx : Renyi1.bits X i <;> cases hy : Renyi1.bits Y i <;> simp [cut, hx, hy] <;> ring_nf <;> simp
 
-/-- Equation (S30), the local companion factor estimate. The input amplitude and the
-doubled weights can have arbitrary normalization. -/
+/-- The local companion factor has weighted sum at most the total mass.
+The input amplitude and the doubled weights can have arbitrary normalization. -/
 theorem siteSum_factor_le {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (ψ : Config V → ℂ) (i : Fin V) :
     siteSum κ ψ (siteFactor κ i) ≤ siteSum κ ψ 1 := by
   let b := siteGram κ ψ i false false
@@ -115,7 +115,7 @@ theorem siteSum_factor_le {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (ψ : Co
   change b*κ + q*κ⁻¹ + q*κ⁻¹ + d*κ ≤ b*1 + q*1 + q*1 + d*1
   linarith only [h]
 
-/-- The version of (S30) used for a normalized odd probe. -/
+/-- Bound the weighted sum of one plus the squared local companion factor. -/
 theorem siteSum_factor_sq_le {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (ψ : Config V → ℂ) (i : Fin V) :
     siteSum κ ψ (fun X Y => 1 + (siteFactor κ i X Y)^2) ≤ (κ+κ⁻¹)*siteSum κ ψ 1 := by
   calc
@@ -130,7 +130,7 @@ theorem siteSum_factor_sq_le {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (ψ :
       all_goals ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (siteSum_factor_le hκ hκ₁ ψ i) (by positivity)
 
-/-- The optimized single-site diagonal of the hopping companion matrix in (S32). -/
+/-- The optimized single-site diagonal bound for the hopping companion matrix. -/
 theorem siteSum_hopping_le {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (ψ : Config V → ℂ) (i : Fin V) :
     siteSum κ ψ (fun X Y => if i ∈ X ∧ i ∈ Y then 1 else if i ∈ X ∧ i ∉ Y then κ⁻¹^2 else 0) ≤
       hoppingConstant κ * siteSum κ ψ 1 := by

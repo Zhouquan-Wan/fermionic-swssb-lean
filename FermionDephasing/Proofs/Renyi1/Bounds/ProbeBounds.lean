@@ -11,11 +11,11 @@ namespace FermionDephasing.Proofs
 
 variable {n ι : Type*} [Fintype n] [DecidableEq n]
 
-/-- The root-fidelity observable of the transition `(O i)ᴴ * O j` in Eq. (2). -/
+/-- Root fidelity for the transition `(O i)ᴴ * O j`. -/
 def fidelityMatrix (ρ : Matrix n n ℂ) (O : ι → Matrix n n ℂ) : Matrix ι ι ℝ :=
   fun i j => rectangularTraceNorm (CFC.sqrt ρ * ((O i)ᴴ * O j) * CFC.sqrt ρ)
 
-/-- The Rényi-1 observable of the same transition in Eq. (2). -/
+/-- Rényi-1 correlator for the transition `(O i)ᴴ * O j`. -/
 def renyiOneMatrix (ρ : Matrix n n ℂ) (O : ι → Matrix n n ℂ) : Matrix ι ι ℝ :=
   fun i j => hoppingTrace (CFC.sqrt ρ) ((O i)ᴴ * O j)
 
@@ -64,8 +64,8 @@ theorem probeRowComparison [Fintype ι] [DecidableEq ι] {ρ : Matrix n n ℂ} (
   Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (hoppingTrace_nonneg (rootPos ρ) _)
     (hoppingTrace_le_norm _ _ (transition_contraction O hO i j)) 4
 
-/-- The onsite spectral bound (5) from a fourth-power estimate on the physical
-fidelity. The constant stays explicit when specializing the estimate. -/
+/-- A uniform bound on the off-diagonal fourth moments of the fidelity rows
+controls the largest eigenvalues of both the Rényi-1 and fidelity matrices. -/
 theorem probeSpectrum_of_fourth [Fintype ι] [DecidableEq ι] [Nonempty ι] {ρ : Matrix n n ℂ}
     (hρ : ρ.PosSemidef) (htr : ρ.trace = 1)
     (O : ι → Matrix n n ℂ) (hO : ∀ i, ‖O i‖ ≤ 1) {C : ℝ}

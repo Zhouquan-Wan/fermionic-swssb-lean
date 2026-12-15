@@ -40,9 +40,9 @@ theorem fidelity_le_sum_branches (q : n → a) {ρ : Matrix n n ℂ} (hρ : ρ.P
 
 omit [Fintype a] in
 theorem phaseChannel_branch {k : Type*} [Fintype k] (q : n → a) (z : a)
-    (charges : n → k → ℝ) (Γ : Matrix k k ℝ) (ρ : Matrix n n ℂ) :
-    labelProj q z * phaseChannel charges Γ ρ * labelProj q z =
-      phaseChannel charges Γ (labelProj q z * ρ * labelProj q z) := by
+    (charges : n → k → ℝ) («Σ» : Matrix k k ℝ) (ρ : Matrix n n ℂ) :
+    labelProj q z * phaseChannel charges «Σ» ρ * labelProj q z =
+      phaseChannel charges «Σ» (labelProj q z * ρ * labelProj q z) := by
   ext x y
   by_cases hx : q x = z <;> by_cases hy : q y = z <;>
     simp [labelProj, phaseChannel, hadamard_apply, diagonal_mul, mul_diagonal, hx, hy]
@@ -51,10 +51,10 @@ omit [Fintype a] in
 /-- On a branch of the exterior measurement, noise charges can be replaced by
 any functions agreeing with the original ones on the support of that branch. -/
 theorem phaseChannel_branch_congr {k : Type*} [Fintype k] (q : n → a) (z : a)
-    (charges charges' : n → k → ℝ) (Γ : Matrix k k ℝ) (ρ : Matrix n n ℂ)
+    (charges charges' : n → k → ℝ) («Σ» : Matrix k k ℝ) (ρ : Matrix n n ℂ)
     (h : ∀ x, q x = z → charges x = charges' x) :
-    phaseChannel charges Γ (labelProj q z * ρ * labelProj q z) =
-      phaseChannel charges' Γ (labelProj q z * ρ * labelProj q z) := by
+    phaseChannel charges «Σ» (labelProj q z * ρ * labelProj q z) =
+      phaseChannel charges' «Σ» (labelProj q z * ρ * labelProj q z) := by
   ext x y
   by_cases hx : q x = z <;> by_cases hy : q y = z <;>
     simp [labelProj, phaseChannel, phaseKernel, hadamard_apply, diagonal_mul, mul_diagonal, hx, hy, h x, h y]

@@ -147,7 +147,7 @@ private theorem conditional_label_entropy (q : (k : Fin M) → n → β k)
   exact le_rfl
 
 /-- Physical mixed-input reduction for disjoint elementary transitions. Given
-the unrecorded entropy row estimate (Supplemental Lemma S2) for normalized
+the entropy bound on each row before records are added to normalized
 density matrices, independent local record dephasing costs only the explicit
 finite-overlap prefactor. All measurement and shared-mask hypotheses follow
 from the physical label projections and their Born probabilities. -/

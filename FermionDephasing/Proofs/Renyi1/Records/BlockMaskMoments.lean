@@ -123,7 +123,7 @@ private theorem maskExpectation_affine_bound (hp : ∀ k φ x, 0 ≤ p k φ x)
     linarith only [mul_le_mul_of_nonneg_left hb (sub_nonneg.mpr (hr k).2),
       mul_le_mul_of_nonneg_left (ih T ψ) (hr k).1]
 
-/-- Average Lemma S2 over the common mask and its measured outcomes.
+/-- Average the entropy bound on a row over the common mask and measurement outcomes.
 Cauchy–Schwarz separates the number of survivors from their conditional entropy. -/
 theorem maskEntropyRow (hp : ∀ k φ x, 0 ≤ p k φ x) (hprob : ∀ k φ, ∑ x, p k φ x = 1)
     (hr : ∀ k, 0 ≤ r k ∧ r k ≤ 1)

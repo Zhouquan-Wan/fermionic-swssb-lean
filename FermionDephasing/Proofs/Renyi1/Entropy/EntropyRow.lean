@@ -2,7 +2,7 @@ import FermionDephasing.Proofs.Renyi1.Entropy.EntropyReplicaBound
 import FermionDephasing.Proofs.Renyi1.Entropy.HermitianChannels
 import FermionDephasing.Proofs.Renyi1.Entropy.SchmidtRotation
 
-/-! The mixed-state entropy row for disjoint nilpotent odd contractions, (S23). -/
+/-! Entropy bounds on fidelity rows for disjoint nilpotent odd contractions. -/
 
 open Matrix
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
@@ -46,8 +46,8 @@ private theorem clifford_entropy_row (s : Finset ι) {ρ : Matrix n n ℂ}
   intro j _
   rw [eigenbasis_fidelity hρ (Q j)]
 
-/-- The Hermitian product channels iHᵢHⱼ themselves form an anticommuting
-family of contractions, so their doubled sum is the observable Y of (S24). -/
+/-- The products `i H Jⱼ` are pairwise anticommuting Hermitian contractions.
+The expectation of their doubled sum bounds the row sum of squared fidelities. -/
 theorem hermitian_entropy_row (s : Finset ι) {ρ : Matrix n n ℂ}
     (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) (H : Matrix n n ℂ) (J : ι → Matrix n n ℂ)
     (hH : H.IsHermitian) (hnH : ‖H‖ ≤ 1)
@@ -75,8 +75,8 @@ theorem hermitian_entropy_row (s : Finset ι) {ρ : Matrix n n ℂ}
   simpa only [Q, Matrix.mul_smul, Matrix.smul_mul, rectangularTraceNorm_smul,
     Complex.norm_I, one_mul] using h
 
-/-- SM Lemma S2, (S23), for nilpotent odd contractions. The additive constant
-one controls pure states and the entropy term vanishes at zero entropy. -/
+/-- For disjoint nilpotent odd contractions, the sum of squared fidelities
+for `Aᴴ Jⱼ` over `n` targets is at most `1 + 2√(2n S(ρ))`. -/
 theorem odd_transition_entropy_row (s : Finset ι) {ρ : Matrix n n ℂ}
     (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) (A : Matrix n n ℂ) (J : ι → Matrix n n ℂ)
     (hA : A*A = 0) (hAcap : Aᴴ*A + A*Aᴴ ≤ 1)

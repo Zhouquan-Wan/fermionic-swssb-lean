@@ -63,7 +63,7 @@ theorem amplitude_sq_le_one (α β : Fin V → ℂ) (h : ∀ i, ‖onsiteOddProb
   rw [Complex.normSq_eq_norm_sq]
   nlinarith [norm_nonneg (weight α β i X)]
 
-/-- The trace ratio of Eq. (11), in the index convention Aᵢⱼ = Oᵢ†Oⱼ. -/
+/-- The purity-normalized Rényi-2 trace ratio with Aᵢⱼ = Oᵢ†Oⱼ. -/
 def renyiTwoMatrix (ρ : Matrix (Config V) (Config V) ℂ) (O : Fin V → Matrix (Config V) (Config V) ℂ) :
     Matrix (Fin V) (Fin V) ℂ := fun i j =>
   (ρ * ((O i)ᴴ * O j) * ρ * ((O i)ᴴ * O j)ᴴ).trace / (ρ * ρ).trace

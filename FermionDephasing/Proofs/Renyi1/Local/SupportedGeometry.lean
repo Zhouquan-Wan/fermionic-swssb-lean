@@ -41,15 +41,47 @@ theorem dressedCells_disjoint (P : p → Finset (Fin K)) {S T : Finset (Fin K)}
     Disjoint (dressedCells P S) (dressedCells P T) :=
   disjoint_left.mpr fun _ hk hk' => disjoint_left.mp h ((mem_dressedCells ..).mp hk) ((mem_dressedCells ..).mp hk')
 
-theorem dressedLevelPair_card_le {d : Fin K → Type} [∀ k, Fintype (d k)] [∀ k, DecidableEq (d k)]
-    [∀ k, Nonempty (d k)] (P : p → Finset (Fin K)) (S : Finset (Fin K)) (D L : ℕ)
-    (hD : ∀ k, Fintype.card (d k) ≤ D) (hL : (expandSupport (patchNeighborhood P) S).card ≤ L) :
-    Fintype.card (LevelPair d (dressedCells P S)) ≤ ((max 1 D) ^ L) ^ 2 := by
-  have hl : (dressedCells P S).card ≤ L := by
-    refine le_trans ?_ hL
-    exact Finset.card_le_card_of_injOn (fun k => Sum.inl k)
-      (fun k hk => (mem_dressedCells P S k).mp hk) (fun _ _ _ _ h => Sum.inl.inj h)
-  refine (levelPair_card_le _ (max 1 D) (fun k => (hD k).trans (le_max_right _ _))).trans ?_
-  exact Nat.pow_le_pow_left (Nat.pow_le_pow_right (by omega) hl) 2
+/-- The enlarged physical support has at most ℓmax original cells and ℓmax³
+additional cells from the patches of its at most ℓmax² tags. -/
+theorem dressedCells_card_le (P : p → Finset (Fin K)) (S : Finset (Fin K)) (ℓmax : ℕ)
+    (hs : S.card ≤ ℓmax) (hp : ∀ a, (P a).card ≤ ℓmax)
+    (hb : (univ.filter fun a => Sum.inr a ∈ expandSupport (patchNeighborhood P) S).card ≤ ℓmax^2) :
+    (dressedCells P S).card ≤ ℓmax + ℓmax^3 := by
+  let tags := univ.filter fun a => Sum.inr a ∈ expandSupport (patchNeighborhood P) S
+  have hsub : dressedCells P S ⊆ S ∪ tags.biUnion P := by
+    intro k hk
+    obtain ⟨x, hx, h⟩ := mem_biUnion.mp ((mem_dressedCells P S k).mp hk)
+    rcases mem_union.mp h with h | h
+    · exact mem_union_left _ ((Sum.inl.inj (mem_singleton.mp h)).symm ▸ hx)
+    · obtain ⟨a, ha, h⟩ := mem_biUnion.mp h
+      have htag := (dressed_tag_iff P S a).mpr ⟨x, hx, (mem_filter.mp ha).2⟩
+      exact mem_union_right _ (mem_biUnion.mpr ⟨a, mem_filter.mpr ⟨mem_univ _, htag⟩,
+        by simpa using h⟩)
+  have hcells := (expandSupport_card P tags ℓmax fun a _ => hp a).trans (Nat.mul_le_mul_right _ hb)
+  exact (card_le_card hsub).trans ((card_union_le ..).trans (Nat.add_le_add hs (by
+    simpa only [expandSupport, pow_succ] using hcells)))
+
+/-- The physical cells and tags in a dressed block have joint dimension
+at most dCell^(ℓmax + 2 ℓmax³). -/
+theorem dressedBlockDimension_le {d : Fin K → Type} [∀ k, Fintype (d k)]
+    (P : p → Finset (Fin K)) (S : Finset (Fin K)) (ℓmax : ℕ) {dCell : ℕ}
+    (hD : 0 < dCell) (hd : ∀ k, Fintype.card (d k) ≤ dCell)
+    (hs : S.card ≤ ℓmax) (hp : ∀ a, (P a).card ≤ ℓmax)
+    (hb : (univ.filter fun a => Sum.inr a ∈ expandSupport (patchNeighborhood P) S).card ≤ ℓmax^2) :
+    Fintype.card (Level d (dressedCells P S)) *
+      (∏ a ∈ univ.filter (fun a => Sum.inr a ∈ expandSupport (patchNeighborhood P) S),
+        Fintype.card (Level d (P a))) ≤ S1.dBlk dCell ℓmax := by
+  let tags := univ.filter fun a => Sum.inr a ∈ expandSupport (patchNeighborhood P) S
+  have hc := (level_card_le (dressedCells P S) dCell hd).trans
+    (Nat.pow_le_pow_right hD (dressedCells_card_le P S ℓmax hs hp hb))
+  have ha a := (level_card_le (P a) dCell hd).trans (Nat.pow_le_pow_right hD (hp a))
+  have ht : (∏ a ∈ tags, Fintype.card (Level d (P a))) ≤ (dCell^ℓmax)^(ℓmax^2) := calc
+    _ ≤ ∏ _a ∈ tags, dCell^ℓmax := Finset.prod_le_prod fun a _ => ha a
+    _ = (dCell^ℓmax)^tags.card := by simp
+    _ ≤ _ := Nat.pow_le_pow_right (pow_pos hD _) hb
+  apply (Nat.mul_le_mul hc ht).trans_eq
+  rw [← pow_mul, ← pow_add, S1.dBlk]
+  congr 1
+  ring
 
 end FermionDephasing.Proofs.Renyi1.Supported

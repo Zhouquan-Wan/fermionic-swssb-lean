@@ -1,9 +1,9 @@
 import QICLean.Analysis.Entropy
 import QICLean.Analysis.CfcConjugation
 
-/-! Relative entropy of the canonical purification and its Schmidt
-dephasing in Lemma S2. The support inclusion is valid for zero Schmidt
-weights as well. -/
+/-! Relative entropy of the canonical purification with respect to its
+Schmidt-dephased state. The support inclusion holds even when some
+Schmidt weights vanish. -/
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexOrder
 open Matrix

@@ -12,36 +12,30 @@ variable {n p site ι : Type} [Fintype n] [DecidableEq n] [Fintype p] [Decidable
   {tag : p → site} {label : (a : p) → n → α a} {S : ι → Finset site} {O : ι → Matrix n n ℂ}
   {M C : ℕ}
 
-/-- A dimension and noise dependent lower scale for the shared erasure mask. -/
-def patchEpsilon (H L : ℕ) (g : ℝ) : ℝ := Real.exp (-g * L) / ((H : ℝ) + 1)^(2*L)
+/-- For a block with at most `b` tags, the record overlap is at least `exp (-b * gMax)`.
+Dividing this lower bound by the squared block dimension gives the erasure parameter. -/
+def patchEpsilon (dBlk b : ℕ) (gMax : ℝ) : ℝ := Real.exp (-(b : ℝ) * gMax) / (dBlk : ℝ)^2
 
-theorem patchEpsilon_pos (H L : ℕ) (g : ℝ) : 0 < patchEpsilon H L g := by
-  dsimp [patchEpsilon]; positivity
+theorem patchEpsilon_pos {dBlk : ℕ} (b : ℕ) (hd : 0 < dBlk) (gMax : ℝ) :
+    0 < patchEpsilon dBlk b gMax := by
+  unfold patchEpsilon
+  positivity
 
-theorem patchEpsilon_le_one (H L : ℕ) {g : ℝ} (hg : 0 ≤ g) : patchEpsilon H L g ≤ 1 := by
-  apply (div_le_one (by positivity : 0 < ((H : ℝ) + 1)^(2*L))).mpr
-  exact (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hg) (Nat.cast_nonneg _))).trans
-    (one_le_pow₀ (by linarith [Nat.cast_nonneg (α := ℝ) H] : 1 ≤ (H : ℝ) + 1))
+theorem patchEpsilon_le_one {dBlk : ℕ} (b : ℕ) (hd : 0 < dBlk) {gMax : ℝ} (hg : 0 ≤ gMax) :
+    patchEpsilon dBlk b gMax ≤ 1 := by
+  have h1 : 1 ≤ (dBlk : ℝ) := by exact_mod_cast hd
+  apply (div_le_one (by positivity : 0 < (dBlk : ℝ)^2)).mpr
+  exact (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Nat.cast_nonneg b)) hg)).trans
+    (one_le_pow₀ h1)
 
-/-- The cardinality of the group alphabet is the product of the patch cardinalities. -/
-theorem patchEpsilon_scale (owner : p → PatchOwner M) (c : PatchOwner M) {H L : ℕ}
-    (hH : ∀ a, Fintype.card (α a) ≤ H) (hL : Fintype.card {a // owner a = c} ≤ L)
-    {g : ℝ} (hg : 0 ≤ g) :
-    patchEpsilon H L g * (Fintype.card (GroupLabel (α := α) owner c) : ℝ)^2 ≤
-      Real.exp (-g * Fintype.card {a // owner a = c}) := by
-  let b := Fintype.card {a // owner a = c}
-  have hcard : Fintype.card (GroupLabel (α := α) owner c) ≤ (H+1)^L := calc
-    _ = ∏ i : {a // owner a = c}, Fintype.card (α i.val) := Fintype.card_pi
-    _ ≤ ∏ _ : {a // owner a = c}, (H+1) := Finset.prod_le_prod fun (i : {a // owner a = c}) _ => (hH i.val).trans (Nat.le_succ _)
-    _ = (H+1)^b := by simp [b]
-    _ ≤ _ := Nat.pow_le_pow_right (Nat.succ_pos _) hL
-  have hdim : (Fintype.card (GroupLabel (α := α) owner c) : ℝ) ≤ ((H : ℝ)+1)^L := by exact_mod_cast hcard
-  have h2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hdim 2
-  rw [← pow_mul, Nat.mul_comm] at h2
+/-- The common erasure scale works for the actual alphabet of every block. -/
+theorem patchEpsilon_scale {dBlk b labels : ℕ} {gMax : ℝ} (hd : 0 < dBlk) (hLabels : labels ≤ dBlk) :
+    patchEpsilon dBlk b gMax * (labels : ℝ)^2 ≤ Real.exp (-(b : ℝ) * gMax) := by
+  have h2 := pow_le_pow_left₀ (Nat.cast_nonneg labels) (Nat.cast_le.mpr hLabels : (labels : ℝ) ≤ dBlk) 2
   calc
-    _ ≤ patchEpsilon H L g * ((H : ℝ)+1)^(2*L) := mul_le_mul_of_nonneg_left h2 (patchEpsilon_pos ..).le
-    _ = Real.exp (-g * L) := by dsimp [patchEpsilon]; field_simp
-    _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left (by exact_mod_cast hL) (neg_nonpos.mpr hg))
+    _ ≤ patchEpsilon dBlk b gMax * (dBlk : ℝ)^2 :=
+      mul_le_mul_of_nonneg_left h2 (patchEpsilon_pos b hd gMax).le
+    _ = Real.exp (-(b : ℝ) * gMax) := div_mul_cancel₀ _ (by positivity)
 
 /-- A fixed anchor and distinct targets in a single support color. -/
 structure DisjointPatchRow (S : ι → Finset site) (i : ι) (j : Fin M → ι) : Prop where

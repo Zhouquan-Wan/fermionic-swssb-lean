@@ -3,7 +3,7 @@ import FermionDephasing.Proofs.Renyi1.Entropy.ReplicaMean
 import FermionDephasing.Proofs.Renyi1.Entropy.EntropyVariational
 import QICLean.Analysis.LiebTraceExponential
 
-/-! The centered Schmidt-reference estimate for Lemma S2, (S23)–(S27). -/
+/-! An entropy bound for doubled observables centered at the Schmidt-dephased state. -/
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 open Matrix

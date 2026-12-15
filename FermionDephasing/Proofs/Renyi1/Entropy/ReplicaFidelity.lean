@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Vec
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 
-/-! Canonical purification and the fidelity comparison in (S24). -/
+/-! Squared fidelities and doubled observables in the canonical purification. -/
 open Matrix
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator Kronecker
 noncomputable section
@@ -58,7 +58,7 @@ theorem canonical_doubled_expectation (ρ A : Matrix n n ℂ) :
   simp only [Matrix.mul_assoc]
 
 /-- The squared fidelity row is bounded by the expectation of its doubled
-observable in the canonical purification, as in (S24). -/
+observable in the canonical purification. -/
 theorem replica_fidelity_row {ι : Type*} (s : Finset ι) {ρ : Matrix n n ℂ}
     (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (J : ι → Matrix n n ℂ) :
     let D := CFC.sqrt ρ

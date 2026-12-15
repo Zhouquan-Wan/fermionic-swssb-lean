@@ -71,19 +71,19 @@ theorem patchColorComparison (q0 : n → z) (qa : n → a)
     (u w : (j : Fin M) → β j) (ea : a → a → ℂ) (ua wa : a)
     (hea : ∀ x, ∑ t, star (ea x t) * ea x t = 1)
     (charges : n → k → ℝ) {g : ℝ} (hg : 0 ≤ g)
-    {Γ : Matrix k k ℝ} (hΓ : Γ.PosSemidef) (hbound : Γ ≤ g • 1)
+    {«Σ» : Matrix k k ℝ} (hCov : Matrix.PosSemidef «Σ») (hbound : «Σ» ≤ g • 1)
     (factor : ∀ x y, q0 x = q0 y → phaseKernel charges (g • 1) x y =
       (∑ t, star (ea (qa x) t) * ea (qa y) t) *
         ∏ j, ∑ t, star (e j (q j x) t) * e j (q j y) t)
     (W : Matrix r n ℂ) (A : Matrix n n ℂ)
     (hshift : FixedChargeShift charges A) (hp : PreservesLabel q0 A)
     (ha : ∀ x y, A x y ≠ 0 → qa x = ua ∧ qa y = wa) :
-    let ρ := phaseChannel charges Γ (Wᴴ * W)
+    let ρ := phaseChannel charges «Σ» (Wᴴ * W)
     rectangularTraceNorm (CFC.sqrt ρ * A * CFC.sqrt ρ) ≤
       ∑ v, let P := targetPurification q e u w (W * labelProj q0 v)
         rectangularTraceNorm (CFC.sqrt (Pᴴ * P) * A * CFC.sqrt (Pᴴ * P)) := by
   have hW := posSemidef_conjTranspose_mul_self W
-  apply (fidelity_mono_covariance charges hΓ hbound hW hshift).trans
+  apply (fidelity_mono_covariance charges hCov hbound hW hshift).trans
   apply (fidelity_le_sum_branches q0 (phaseChannel_psd charges (PosSemidef.one.smul hg) hW) A hp).trans
   apply Finset.sum_le_sum
   intro v _

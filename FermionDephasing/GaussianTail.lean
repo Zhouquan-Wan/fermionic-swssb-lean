@@ -5,8 +5,8 @@ import FermionDephasing.Proofs.Renyi2.RapidTailTransfer
 import FermionDephasing.Proofs.Renyi1.Physical
 import FermionDephasing.Proofs.Renyi2.SpectrumKernel
 
-/-! Gaussian Rényi-2 spatial tails in Eq. (14) and §§S3.2–S3.3.
-The two-sided power law, its pointwise thermodynamic limit and the rapid-decay upper bound. -/
+/-! Rényi-2 spatial tails of pure Gaussian states under onsite dephasing.
+The bounds cover power laws, pointwise thermodynamic limits and rapid decay. -/
 noncomputable section
 open Filter Topology Matrix Renyi2 Renyi2.Slater
 open scoped MatrixOrder ComplexOrder
@@ -24,10 +24,10 @@ theorem gaussianTail {d orb : ℕ} [NeZero orb] (probe : TailProbe)
     {g β : ℝ} (hg : probe.strength g) (hβ : 0 < β) {T₀ : ℕ → ℝ}
     (hlim : ∀ R, 0 < R → Tendsto (fun n => finiteExterior (@euclideanModeDist d orb n) R
       (bareWeight (ψ n))) atTop (𝓝 (T₀ R))) (hbare : PowerTail T₀ β) :
-    ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ᶠ R : ℕ in atTop,
-      let T := fun n => finiteExterior (@euclideanModeDist d orb n) R (probe.measured g (ψ n))
-      c*(R:ℝ)^(-β) ≤ liminf T atTop ∧ liminf T atTop ≤ limsup T atTop ∧
-        limsup T atTop ≤ C*(R:ℝ)^(-β) :=
+    ∃ c_g c'_g : ℝ, 0 < c_g ∧ c_g ≤ c'_g ∧ ∀ᶠ R : ℕ in atTop,
+      let T_gL := fun n => finiteExterior (@euclideanModeDist d orb n) R (probe.measured g (ψ n))
+      c_g*(R:ℝ)^(-β) ≤ liminf T_gL atTop ∧ liminf T_gL atTop ≤ limsup T_gL atTop ∧
+        limsup T_gL atTop ≤ c'_g*(R:ℝ)^(-β) :=
   envelopes (Proofs.Hirsch.tail_eventual probe ψ hn hp hg hβ hlim hbare)
 
 private theorem sandwich_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]

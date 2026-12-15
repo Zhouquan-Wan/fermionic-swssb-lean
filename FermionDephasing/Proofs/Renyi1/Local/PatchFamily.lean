@@ -65,17 +65,6 @@ theorem colorOwner_target (i : ι) (j : Fin M → ι) (ha : ∀ t, Disjoint (S i
       exact Finset.disjoint_left.mp (ht _ _ hn) h.choose_spec hm
   next h => exact iff_of_false (by simp) (fun ht => h ⟨t,ht⟩)
 
-theorem colorOwner_card [Fintype p] {B : ℕ} (tagInj : Function.Injective tag)
-    (i : ι) (j : Fin M → ι) (ha : ∀ t, Disjoint (S i) (S (j t)))
-    (ht : ∀ k l, k ≠ l → Disjoint (S (j k)) (S (j l))) (t : Fin M)
-    (hcard : (S (j t)).card ≤ B) :
-    Fintype.card {a // colorOwner tag S i j a = some (some t)} ≤ B := by
-  classical
-  let f : {a // colorOwner tag S i j a = some (some t)} → {z // z ∈ S (j t)} :=
-    fun a => ⟨tag a.val, (colorOwner_target i j ha ht t _).mp a.property⟩
-  have hf : Function.Injective f := fun _ _ e => Subtype.ext (tagInj (congrArg Subtype.val e))
-  exact (Fintype.card_le_of_injective f hf).trans (by simpa using hcard)
-
 namespace LocalExpansion
 variable (E : LocalExpansion tag label S O C)
 

@@ -1,9 +1,9 @@
 import FermionDephasing.Proofs.Renyi1.FiniteOutcomeMask
 
-/-! Finite shared-mask expectations in Supplemental Eq. (S21).
-A revealed column drops out of the surviving target set. Erased columns
-retain the same conditional state; compatible outcomes have their physical
-probabilities. -/
+/-! Expectations over a shared erasure mask and measurement outcomes.
+Revealing a column removes it from the surviving targets and conditions
+the state on the measured outcome. Erasing a column leaves both the
+target set and the conditional state unchanged. -/
 
 noncomputable section
 open Renyi1
@@ -30,9 +30,9 @@ private theorem weightedSquare {b : Type} [Fintype b] (p f : b → ℝ)
     (fun x _ => hp x) (fun x _ => mul_nonneg (hp _) (sq_nonneg _)) (fun _ _ => le_of_eq (by ring))
   simpa only [hs, one_mul] using h
 
-/-- Eq. (S21), with the expectation on the right evaluated as the finite
-tree of erasures and physical measurement outcomes. It applies to pure
-and mixed conditional states, and column-dependent rates. -/
+/-- The weighted sum of squared fidelities is bounded by the expected sum
+over surviving targets after all erasures and measurements. Conditional
+states may be pure or mixed, and erasure rates may vary by column. -/
 theorem sharedMaskExpectation
     (Q : List (Fin M) → σ → Fin M → ℝ) (p : (k : Fin M) → σ → β k → ℝ)
     (branch : (k : Fin M) → σ → β k → σ) {ε : ℝ} (hε₁ : ε ≤ 1)

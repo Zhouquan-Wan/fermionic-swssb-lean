@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi1.Entropy.EntropyTranspose
 import Mathlib.Tactic
 
-/-! Finite polynomial expansion for the partial-transpose identity (S27).
+/-! Finite polynomial expansion of the partial transpose of a replica product.
 The set of powers is arbitrary, so the identity also applies to the
 interpolating polynomial for the exponential on a finite spectrum. -/
 

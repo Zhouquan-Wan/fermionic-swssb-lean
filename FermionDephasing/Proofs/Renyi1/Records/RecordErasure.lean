@@ -1,7 +1,7 @@
 import FermionDephasing.Proofs.Renyi1.ErasureFactors
 import QICLean.Channel.PartialTraceBlocks
 
-/-! Finite-alphabet quantum-record erasure, Supplemental Lemma S1.
+/-! Erasure of quantum records with a finite alphabet.
 The embeddings insert the bath record on a finite spectator space. Their
 pairwise scalar Gram matrices may have arbitrary complex phases. -/
 
@@ -54,8 +54,8 @@ private theorem block_norm_le (M : Matrix (κ × n) (κ × n) ℂ) (x y : κ) :
     rfl
   simpa only [heq] using h
 
-/-- The weighted block Gram matrix in (S10) retains at least a
-`δ / k²` fraction of the nuclear norm. -/
+/-- Weighting each block by an overlap of magnitude at least `δ`
+retains at least `δ / k²` of the trace norm for `k` labels. -/
 private theorem recordOverlapNorm (M T : Matrix (κ × n) (κ × n) ℂ) (c : κ → κ → ℂ)
     {δ : ℝ} (hδ : 0 ≤ δ) (hov : ∀ x y, δ ≤ ‖c x y‖)
     (hblock : ∀ x y, block T x y = c x y • block M x y) :
@@ -135,7 +135,7 @@ private theorem dilate_sum (s : Finset κ) (H : κ → Matrix n n ℂ) :
   | empty => simp [dilate]
   | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, ih, dilate_add]
 
-/-- Eq. (S7) for arbitrary complex spectator matrices and complex record
+/-- Squared trace-norm bound for complex spectator matrices and record
 overlaps. One may take `ε = δ / k²`, where `k` is the number of labels. -/
 theorem recordErasureSquared [Nonempty κ] (H : κ → Matrix n n ℂ)
     (E : κ → Matrix p n ℂ) (c : κ → κ → ℂ)
@@ -158,9 +158,9 @@ theorem recordErasureSquared [Nonempty κ] (H : κ → Matrix n n ℂ)
   simp only [dilate_tag, dilate_sum, trace_dilate, ← Finset.mul_sum] at hh
   nlinarith only [hh]
 
-/-- Eq. (S8), the comparison to the classical erasure mixture, at every
-`0 ≤ r < ε`. The two terms on the right are respectively the revealed and
-erased branches of the classical record. -/
+/-- Compare the quantum record with a classical erasure mixture at any
+rate `0 ≤ r < ε`. The two terms on the right represent the revealed
+and erased branches of the classical record. -/
 theorem recordErasure [Nonempty κ] (H : κ → Matrix n n ℂ)
     (E : κ → Matrix p n ℂ) (c : κ → κ → ℂ)
     (hE : ∀ x, (E x)ᴴ * E x = 1)

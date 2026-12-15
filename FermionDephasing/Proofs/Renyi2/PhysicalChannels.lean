@@ -1,11 +1,12 @@
 import FermionDephasing.Proofs.Renyi2.ChannelMoment
 import FermionDephasing.Proofs.Renyi2.MajoranaQuadratic
 
-/-! Physical four-channel trace identities (S37), (S44) and (S45). -/
+/-! Four-channel trace identities for hopping and Majorana correlators. -/
 
 noncomputable section
 open Matrix Renyi2 Renyi2.Slater
 open FermionDephasing.Proofs.Renyi2Spectrum
+open scoped Kronecker
 open FermionDephasing.Proofs.Majorana
 namespace FermionDephasing.Proofs.Hirsch
 variable {V : ℕ}
@@ -23,8 +24,8 @@ def axisAverage (g : ℝ) (ψ : Config V → ℂ) (i j : Fin V) :=
 
 private theorem quad_real_smul (κ t : ℝ) (z : Channel → ℂ) :
     quad κ (fun p => (t : ℂ) * z p) = t^2 * quad κ z := by
-  have he (p q : Channel) : star ((t : ℂ) * z p) * (H κ p q : ℂ) * ((t : ℂ) * z q) =
-      ((t^2 : ℝ) : ℂ) * (star (z p) * (H κ p q : ℂ) * z q) := by
+  have he (p q : Channel) : star ((t : ℂ) * z p) * Complex.ofReal ((Hκ κ ⊗ₖ Hκ κ) p q) * ((t : ℂ) * z q) =
+      ((t^2 : ℝ) : ℂ) * (star (z p) * Complex.ofReal ((Hκ κ ⊗ₖ Hκ κ) p q) * z q) := by
     simp
     ring
   simp only [quad,he,← Finset.mul_sum,Complex.re_ofReal_mul]

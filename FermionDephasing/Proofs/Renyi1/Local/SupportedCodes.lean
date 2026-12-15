@@ -90,12 +90,9 @@ theorem codeUnit_entries (π : (k : Fin K) → d k → Bool) {S T : Finset (Fin 
   · rw [← h.2]; simp [write, ht]
 
 omit [∀ k, DecidableEq (d k)] [∀ k, Nonempty (d k)] in
-theorem levelPair_card_le (S : Finset (Fin K)) (D : ℕ) (hd : ∀ k, Fintype.card (d k) ≤ D) :
-    Fintype.card (LevelPair d S) ≤ (D ^ S.card) ^ 2 := by
-  have hl : Fintype.card (Level d S) ≤ D ^ S.card := by
-    rw [Fintype.card_pi]
-    simpa using Finset.prod_le_prod (s := Finset.univ) (fun (k : S) _ => hd k)
-  rw [Fintype.card_prod, pow_two]
-  exact Nat.mul_le_mul hl hl
+theorem level_card_le (S : Finset (Fin K)) (D : ℕ) (hd : ∀ k, Fintype.card (d k) ≤ D) :
+    Fintype.card (Level d S) ≤ D ^ S.card := by
+  rw [Fintype.card_pi]
+  simpa using Finset.prod_le_prod (s := Finset.univ) (fun (k : S) _ => hd k)
 
 end FermionDephasing.Proofs.Renyi1.Supported

@@ -1,7 +1,7 @@
 import QICLean.Channel.PartialTranspose
 
 /-! The fermionic sign for each monomial in the partial-transpose moment
-calculation (S27). A block of degree `k` crosses a block of degree `l`
+calculation. A block of degree `k` crosses a block of degree `l`
 with sign `(-1)^(k*l)`. -/
 
 open scoped Matrix Kronecker
@@ -115,7 +115,7 @@ private theorem replicaPartialTranspose_kronecker {ι κ : Type*}
     replicaPartialTranspose (A ⊗ₖ B) = A ⊗ₖ Bᵀ := by
   rfl
 
-/-- The second partial transpose of a doubled block monomial in (S27).
+/-- Transposing the second copy of a doubled block monomial gives the exchange sign.
 This identity holds at each order, before summing the exponential series. -/
 theorem partialTranspose_doubled_monomial (L : List (ℕ × Matrix n n ℂ))
     (hherm : ∀ a ∈ L, a.2.IsHermitian)
@@ -130,8 +130,8 @@ theorem partialTranspose_doubled_monomial (L : List (ℕ × Matrix n n ℂ))
   ext ⟨i, j⟩ ⟨k, l⟩
   simp [mul_left_comm]
 
-/-- For the terms of even degree in `cosh`, the sign from the partial
-transpose is precisely the corresponding power of `i` in (S27). -/
+/-- For an even-degree term in `cosh`, the partial transpose contributes
+`i` raised to the number of blocks with odd exponents. -/
 theorem partialTranspose_doubled_even_monomial (L : List (ℕ × Matrix n n ℂ))
     (hherm : ∀ a ∈ L, a.2.IsHermitian)
     (hanti : L.Pairwise fun a b => b.2 * a.2 = -(a.2 * b.2))

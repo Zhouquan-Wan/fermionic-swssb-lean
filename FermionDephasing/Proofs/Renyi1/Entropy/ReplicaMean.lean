@@ -2,7 +2,7 @@ import QICLean.Analysis.JordanBlockPower
 import FermionDephasing.Proofs.Renyi1.Entropy.EntropySchmidt
 import FermionDephasing.Proofs.Renyi1.Entropy.ReplicaFidelity
 
-/-! The separable reference mean in Lemma S2, Eq. (S25). -/
+/-! The mean of a doubled sum of anticommuting probes in the Schmidt-dephased state. -/
 
 open Matrix
 open scoped Matrix.Norms.L2Operator Kronecker ComplexOrder

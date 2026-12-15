@@ -1,16 +1,16 @@
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 
-/-! The single-site probability inequalities and sharp hopping constant in (S30)–(S33).
+/-! Single-site probability inequalities and the sharp hopping constant.
 The probabilities may all carry the same unnormalized mass. -/
 noncomputable section
 namespace FermionDephasing.Proofs.Renyi2Spectrum
 
-/-- The hopping constant in (S33), parametrized by the overlap κ = exp(-g). -/
+/-- The hopping bound as a function of the overlap κ = exp(-g). -/
 def hoppingConstant (κ : ℝ) : ℝ :=
   if 1 ≤ 2*κ^2 then 1 else (2*κ*Real.sqrt (1-κ^2))⁻¹
 
-/-- Binary Cauchy–Schwarz controls the expected local companion weight in (S30). -/
+/-- Binary Cauchy–Schwarz bounds the local companion weight by the total mass. -/
 theorem siteFactor_le_mass {κ b d q : ℝ} (hk : 0 < κ) (hk1 : κ ≤ 1)
     (hbd : 0 ≤ b+d) (hq : 0 ≤ q) (hcs : q^2 ≤ κ^2*b*d) :
     κ*(b+d) + 2*κ⁻¹*q ≤ b+2*q+d := by
@@ -21,7 +21,7 @@ theorem siteFactor_le_mass {κ b d q : ℝ} (hk : 0 < κ) (hk1 : κ ≤ 1)
   field_simp [hk.ne']
   nlinarith only [h]
 
-/-- Optimize the single-particle diagonal in (S32) over all possible site probabilities. -/
+/-- Optimize the hopping diagonal bound over admissible site probabilities. -/
 theorem hopping_site_le {κ b d q : ℝ} (hk : 0 < κ) (hb : 0 ≤ b) (hd : 0 ≤ d)
     (hq : 0 ≤ q) (hcs : q^2 ≤ κ^2*b*d) :
     d + κ⁻¹^2 * q ≤ hoppingConstant κ * (b + 2*q + d) := by

@@ -4,7 +4,7 @@ import FermionDephasing.Proofs.Renyi1.Entropy.ReplicaFidelity
 import QICLean.Analysis.JordanBlockPower
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
-/-! The partial-transpose cosh estimate (S27) for Hermitian contractions. -/
+/-! A bound on the partial transpose of cosh for anticommuting Hermitian contractions. -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker MatrixOrder ComplexOrder
 open Matrix
@@ -39,8 +39,8 @@ private theorem polynomial_product_eq (K : Finset ℕ) (c : ℕ → ℂ) (L : Li
   intro H hH
   simpa only [Finset.sum_map_toList] using he H hH
 
-/-- Operator norm bound for the partial transpose of twice the hyperbolic
-cosine in (S27). A finite interpolating polynomial handles every probe spectrum. -/
+/-- For `n` pairwise anticommuting Hermitian contractions with doubled sum `B`,
+the partial transpose of `2 cosh(sB)` has operator norm at most `2 exp(n s²)`. -/
 theorem partialTranspose_exp_sum_norm [Nonempty n] (s : ℝ) (L : List (Matrix n n ℂ))
     (hh : ∀ H ∈ L, H.IsHermitian) (hn : ∀ H ∈ L, ‖H‖ ≤ 1)
     (ha : L.Pairwise fun A B => B * A = -(A * B)) :

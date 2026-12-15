@@ -7,7 +7,7 @@ noncomputable section
 namespace FermionDephasing.Proofs.Renyi2Spectrum
 variable {V : ℕ}
 
-/-- Loewner-order version of Eq. (12) / (S31). -/
+/-- The Rényi-2 matrix of onsite odd contractions lies between zero and 2 cosh(g) I in Loewner order. -/
 theorem onsiteOddSpectrumBounds {g : ℝ} (hg : 0 ≤ g) (ψ : Config V → ℂ) (α β : Fin V → ℂ)
     (hO : ∀ i, ‖onsiteOddProbe α β i‖ ≤ 1) :
     let P := renyiTwoMatrix (Slater.dephased g 1 ψ) (onsiteOddProbe α β)
@@ -33,7 +33,7 @@ theorem onsiteOddSpectrumBounds {g : ℝ} (hg : 0 ≤ g) (ψ : Config V → ℂ)
   intro i
   simpa [Complex.real_smul] using (sub_nonneg.mpr (show (d i : ℂ) ≤ (↑(2 * Real.cosh g) : ℂ) by exact_mod_cast hd i))
 
-/-- The sharper hopping upper edge in Eq. (S33), on the same physical probe matrix. -/
+/-- The hopping constant bounds the Rényi-2 matrix for annihilation probes from above. -/
 theorem onsiteHoppingUpper {g : ℝ} (hg : 0 ≤ g) (ψ : Config V → ℂ) :
     renyiTwoMatrix (Slater.dephased g 1 ψ) (onsiteOddProbe 1 0) ≤
       algebraMap ℝ _ (hoppingConstant (Real.exp (-g))) := by
